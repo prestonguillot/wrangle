@@ -86,3 +86,5 @@ id_*                    # SSH keys via the conventional naming
 .config/fish/conf.d/fish_frozen_key_bindings.fish.before-fix
 .vim/after
 .vim/.netrwhist
+.claude.json.backup
+.config/zed/prompts

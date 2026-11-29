@@ -12,7 +12,7 @@ set -g history_max_size 2000
 # --global: per-shell-session, not persisted as a universal var.
 # --prepend / --append are idempotent: re-sourcing config.fish won't dup entries.
 fish_add_path --path --global --prepend $HOME/bin
-fish_add_path --path --global --append  $HOME/.local/bin /sbin /usr/sbin
+fish_add_path --path --global --append $HOME/.local/bin /sbin /usr/sbin
 
 # ── Env exports ───────────────────────────────────────────────────────────
 # Suppress venv's `(venvname)` prompt prefix — tide already shows the venv.
@@ -32,23 +32,23 @@ fish_add_path --path --global --move --prepend $HOME/bin
 
 command -q zoxide; and zoxide init fish --cmd cd | source
 command -q direnv; and direnv hook fish | source
-command -q fnm;    and fnm env --use-on-cd | source
+command -q fnm; and fnm env --use-on-cd | source
 
 # ── Aliases (fish's `alias NAME CMD` is `function NAME; CMD $argv; end`) ──
 # Convention: alias for one-word redirects and simple flag composition;
 # function only when there's actual logic.
 alias cls clear
 alias h 'cd ~'
-alias htop btop                          # muscle-memory redirect to the better tool
-alias vim nvim                           # muscle-memory redirect to neovim
-alias vi  nvim
+alias htop btop # muscle-memory redirect to the better tool
+alias vim nvim # muscle-memory redirect to neovim
+alias vi nvim
 
 # ls family (eza wrappers)
-alias l   'eza --icons'
-alias ls  'eza --icons'                  # overrides built-in /bin/ls
-alias la  'eza -a --icons'
-alias ll  'eza -la --git --icons'
-alias lla 'eza -la --git --icons -a'
+alias l 'eza --icons'
+alias ls 'eza --icons' # overrides built-in /bin/ls
+alias la 'eza -a --icons'
+alias ll 'eza -l --git --icons'
+alias lla 'eza -la --git --icons'
 
 # ── Functions (logic-bearing wrappers) ────────────────────────────────────
 
@@ -56,28 +56,32 @@ alias lla 'eza -la --git --icons -a'
 function lr --description 'eza -R with depth (default 1)'
     set -l depth 1
     if test (count $argv) -gt 0; and string match -qr '^\d+$' -- $argv[1]
-        set depth $argv[1]; set -e argv[1]
+        set depth $argv[1]
+        set -e argv[1]
     end
     eza -R -L $depth --icons $argv
 end
 function lt --description 'eza -T with depth (default 1)'
     set -l depth 1
     if test (count $argv) -gt 0; and string match -qr '^\d+$' -- $argv[1]
-        set depth $argv[1]; set -e argv[1]
+        set depth $argv[1]
+        set -e argv[1]
     end
     eza -T -L $depth --icons $argv
 end
 function lra --description 'eza -aR with depth (default 1)'
     set -l depth 1
     if test (count $argv) -gt 0; and string match -qr '^\d+$' -- $argv[1]
-        set depth $argv[1]; set -e argv[1]
+        set depth $argv[1]
+        set -e argv[1]
     end
     eza -aR -L $depth --icons $argv
 end
 function lta --description 'eza -aT with depth (default 1)'
     set -l depth 1
     if test (count $argv) -gt 0; and string match -qr '^\d+$' -- $argv[1]
-        set depth $argv[1]; set -e argv[1]
+        set depth $argv[1]
+        set -e argv[1]
     end
     eza -aT -L $depth --icons $argv
 end

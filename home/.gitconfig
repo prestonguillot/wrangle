@@ -3,9 +3,9 @@
 	name = Preston Guillot
 [core]
 	editor = vim
-	pager = delta
+	pager = /opt/homebrew/bin/delta
 [interactive]
-	diffFilter = delta --color-only
+	diffFilter = /opt/homebrew/bin/delta --color-only
 [delta]
 	navigate = true
 	line-numbers = true
