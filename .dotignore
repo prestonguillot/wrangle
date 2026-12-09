@@ -88,3 +88,7 @@ id_*                    # SSH keys via the conventional naming
 .vim/.netrwhist
 .claude.json.backup
 .config/zed/prompts
+.aspnet
+.dotnet
+.nuget
+.templateengine
