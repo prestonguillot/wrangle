@@ -137,3 +137,7 @@ cshrc
 .codeium
 .composer
 .cshrc
+.aspnet
+.dotnet
+.nuget
+.templateengine
