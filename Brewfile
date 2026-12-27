@@ -106,3 +106,9 @@ brew "pinentry-mac"
 cask "alt-tab"
 cask "stacklok/tap/thv", trusted: true
 npm "ccstatusline"
+# Anthropic's AI agent desktop app
+cask "claude-duet"
+# Web browser
+cask "ladybird"
+# Web browser
+cask "waterfox"
